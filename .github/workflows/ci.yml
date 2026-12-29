@@ -1,0 +1,13 @@
+name: CI
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sleep 15; if [ -f BREAK ]; then echo "expected 1, got 2"; exit 1; fi
+  extra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: if [ -f BREAK_EXTRA ]; then echo "extra failed"; exit 1; fi
